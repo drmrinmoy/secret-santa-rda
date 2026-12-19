@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Organiser panel – Secret Santa RDA AIIMS Kalyani</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="demo hide" id="demoBar">Demo mode: admin key is <b>demo</b>. Data is saved only in this browser.</div>
+
+<header class="band">
+  <div class="wrap">
+    <div class="topbar">
+      <img src="assets/logo.png" alt="RDA AIIMS Kalyani logo">
+      <div class="org">Secret Santa · Organiser panel<small>Resident Doctors' Association, AIIMS Kalyani</small></div>
+      <div class="right"><a href="index.html">Resident page</a></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- login -->
+  <section class="card" id="login" style="max-width:440px;margin:0 auto">
+    <h2>Organiser sign-in</h2>
+    <form id="loginForm">
+      <label>Admin key<input id="key" type="password" autocomplete="current-password" required></label>
+      <button>Open panel</button>
+      <p class="msg" id="loginMsg" role="status"></p>
+    </form>
+    <p class="muted">The admin key is set in the Apps Script project (Script property ADMIN_KEY). It stays in this tab only.</p>
+  </section>
+
+  <!-- panel -->
+  <div id="panel" class="hide">
+    <div class="stats">
+      <div><b id="sTotal">0</b><span>Registered</span></div>
+      <div><b id="sMale">0</b><span>Male</span></div>
+      <div><b id="sFemale">0</b><span>Female</span></div>
+      <div><b id="sOther">0</b><span>Other / not said</span></div>
+    </div>
+
+    <section class="card" style="margin-bottom:20px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+        <h2 style="margin:0">Draw</h2>
+        <span class="status" id="statusPill"></span>
+      </div>
+      <p class="muted" id="stepHint"></p>
+      <div class="btns">
+        <button type="button" class="ghost" id="bClose">Close registration</button>
+        <button type="button" class="ghost" id="bOpen">Reopen registration</button>
+        <button type="button" class="gold" id="bDraw">Run the draw</button>
+        <button type="button" id="bEmail">Email everyone their match</button>
+        <button type="button" class="danger" id="bReset">Undo draw</button>
+        <button type="button" class="ghost" id="bRefresh">Refresh</button>
+      </div>
+      <p class="msg" id="aMsg" role="status" style="margin-top:12px"></p>
+    </section>
+
+    <section class="card" style="margin-bottom:20px">
+      <h2>Event details</h2>
+      <form id="setForm">
+        <div class="meta3">
+          <label>Gift budget<input id="budget" placeholder="₹300–500"></label>
+          <label>Last date to register<input id="lastDate" placeholder="26 Dec"></label>
+          <label>Gift exchange<input id="exchangeDate" placeholder="31 Dec, 8 PM, Parking Ground"></label>
+        </div>
+        <div class="btns"><button>Save details</button></div>
+        <p class="msg" id="setMsg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0">Participants</h2>
+        <div class="btns">
+          <input id="search" type="search" placeholder="Search name, email, phone" style="width:240px">
+          <button type="button" class="ghost" id="bCsv">Download CSV</button>
+          <button type="button" class="ghost" id="bShowPairs">Show pairs</button>
+        </div>
+      </div>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>#</th><th>Name</th><th>Gender</th><th>Email</th><th>Mobile</th><th>Code</th><th>Gifts to</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="empty">No registrations yet.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Resident Doctors' Association, AIIMS Kalyani</span>
+    <a href="index.html">Back to resident page</a>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
