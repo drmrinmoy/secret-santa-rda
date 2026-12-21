@@ -1,17 +1,17 @@
 # Secret Santa – RDA AIIMS Kalyani 🎁
 
-A small Secret Santa web app for the residents of AIIMS Kalyani, run by the Resident Doctors' Association (RDA).
+A Secret Santa web app for the residents of AIIMS Kalyani, run by the Resident Doctors' Association (RDA). Built with **Next.js** (static export).
 
-- **Resident page** (`index.html`): register with name, gender, email ID and mobile number, get a 6-character secret code, and after the draw see whom you are gifting.
-- **Organiser panel** (`admin.html`): protected by an admin key. Set the budget and dates, see and search participants, remove duplicates, close registration, run the draw, email everyone their match, and download a CSV.
+- **Resident page** (`/`): register with name, gender, email ID and mobile number, get a 6-character secret code, and after the draw see whom you are gifting.
+- **Organiser panel** (`/admin/`): protected by an admin key. Set the budget and dates, see and search participants, remove duplicates, close registration, run the draw, email everyone their match, and download a CSV.
 
-It costs nothing to run: the website is hosted on **GitHub Pages** and the data lives in a **Google Sheet** through a **Google Apps Script** web app. Residents don't need any account.
+It costs nothing to run: the site is built by **GitHub Actions** and hosted on **GitHub Pages**, and the data lives in a **Google Sheet** through a **Google Apps Script** web app. Residents don't need any account.
 
 ```
-index.html, admin.html, assets/   →  GitHub Pages (static website)
+app/  components/  lib/        →  Next.js, exported to static HTML (./out)
             │  fetch (POST JSON)
             ▼
-backend/Code.gs                    →  Google Apps Script web app
+backend/Code.gs                →  Google Apps Script web app
             │
             ▼
 Google Sheet: "Participants", "Settings"
@@ -49,19 +49,29 @@ Participants are shuffled at random and each person gifts the next one in the li
 
 ### 2. Frontend: GitHub Pages
 
-1. Open `config.js` and paste the web app URL:
-   ```js
-   window.SANTA_API_URL = "https://script.google.com/macros/s/XXXXXXXX/exec";
-   ```
-2. Commit and push.
-3. In the GitHub repository go to **Settings → Pages** → Source **Deploy from a branch** → Branch **main**, folder **/ (root)** → **Save**.
-4. After a minute the site is live at `https://<your-username>.github.io/secret-santa-rda/`.
+1. Push this repository to GitHub as `secret-santa-rda`.
+2. In the repo, open **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+   - Name: `SANTA_API_URL`
+   - Value: the Apps Script web app URL from step 1.
+3. Open **Settings → Pages** → Source: **GitHub Actions**.
+4. Go to **Actions → Deploy to GitHub Pages → Run workflow** (it also runs on every push to `main`).
+5. After a couple of minutes the site is live at `https://<your-username>.github.io/secret-santa-rda/`.
    - Residents: share that link.
-   - Organisers: open `…/admin.html` and enter the admin key.
+   - Organisers: open `…/secret-santa-rda/admin/` and enter the admin key.
+
+> Hosting on Vercel or Netlify instead? Import the repo, set the environment variable `NEXT_PUBLIC_SANTA_API_URL`, and leave `BASE_PATH` empty. The build command is `npm run build`, and the output folder is `out`.
+
+### Run it locally
+
+```bash
+npm install
+cp .env.example .env.local   # paste your Apps Script URL, or skip this for demo mode
+npm run dev                  # http://localhost:3000  and  http://localhost:3000/admin
+```
 
 ### Demo mode
 
-If `config.js` still has the placeholder, the app runs in **demo mode**: everything works, but data is saved only in that browser. The demo admin key is `demo`. This is handy for trying the app before the backend is set up.
+If no Apps Script URL is set, the app runs in **demo mode**: everything works, but data is saved only in that browser. The demo admin key is `demo`. This is handy for trying the app before the backend is set up.
 
 ---
 
@@ -82,15 +92,17 @@ If `config.js` still has the placeholder, the app runs in **demo mode**: everyth
 
 | Path | What it is |
 |---|---|
-| `index.html` | Resident page: register and reveal |
-| `admin.html` | Organiser panel |
-| `assets/style.css` | RDA purple and indigo theme, taken from the association letterhead |
-| `assets/app.js` | Resident page logic |
-| `assets/admin.js` | Organiser panel logic |
-| `assets/api.js` | Calls the Apps Script backend; includes the demo backend |
-| `assets/logo.png` | RDA AIIMS Kalyani logo |
-| `config.js` | Your Apps Script URL |
+| `app/page.jsx` | Resident page route (`/`) |
+| `app/admin/page.jsx` | Organiser panel route (`/admin/`) |
+| `app/layout.jsx` | Shared layout, fonts, demo banner |
+| `app/globals.css` | RDA purple and indigo theme, taken from the association letterhead |
+| `components/HomePage.jsx` | Register and reveal |
+| `components/AdminPanel.jsx` | Organiser panel |
+| `components/Header.jsx`, `Footer.jsx`, `Msg.jsx`, `DemoBar.jsx` | Shared pieces |
+| `lib/api.js` | Calls the Apps Script backend; includes the demo backend |
+| `public/logo.png` | RDA AIIMS Kalyani logo |
 | `backend/Code.gs` | Google Apps Script backend (paste into Apps Script; it does not run on GitHub) |
+| `.github/workflows/deploy.yml` | Builds and deploys to GitHub Pages |
 
 ---
 
